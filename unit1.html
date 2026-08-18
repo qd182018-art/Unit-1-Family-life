@@ -1,0 +1,657 @@
+html_updated = """<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ vựng Tiếng anh lớp 10 – Unit 1: Family life</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --primary-dark: #357abd;
+            --success-color: #2ecc71;
+            --warning-color: #e67e22;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background-color: #e0e0e0;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            color: #555;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 8px rgba(74, 144, 226, 0.4);
+        }
+
+        .section {
+            display: none;
+            width: 100%;
+            max-width: 550px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section.active {
+            display: flex;
+        }
+
+        /* Flashcard Styles */
+        .card-container {
+            width: 100%;
+            height: 420px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            border-radius: 16px;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            background-color: var(--card-bg);
+            box-sizing: border-box;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px solid #eef2f5;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+
+        .word {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+        }
+
+        .pos {
+            font-style: italic;
+            color: #777;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .ipa {
+            font-size: 17px;
+            color: #444;
+            margin-bottom: 15px;
+            background: #f0f4f8;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .audio-btns {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .audio-btn {
+            background: #ffffff;
+            border: 1px solid #d0d7de;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+            color: #333;
+        }
+
+        .audio-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .meaning {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+
+        .example {
+            font-size: 13.5px;
+            color: #333;
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-left: 4px solid var(--primary-color);
+            margin: 4px 0;
+            text-align: left;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 0 6px 6px 0;
+            line-height: 1.4;
+        }
+
+        .card-img {
+            max-width: 100%;
+            max-height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-again { background-color: var(--warning-color); }
+        .btn-ok { background-color: var(--success-color); }
+        .btn:hover { opacity: 0.9; }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 100%;
+            max-width: 550px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 16px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--success-color);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .status-text {
+            margin-top: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            width: 100%;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .quiz-question {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0;
+            color: #2c3e50;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-mode-select {
+            margin-bottom: 15px;
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .quiz-input {
+            width: 85%;
+            padding: 12px;
+            font-size: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .quiz-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .quiz-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 24px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .correct-answer-box {
+            background-color: #ffebe9;
+            border: 1px solid #ffc0cb;
+            color: #d93025;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .hint {
+            color: #888;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Từ vựng Tiếng anh lớp 10 – Unit 1: Family life</h1>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('flashcard')">Thẻ Flashcard</button>
+        <button class="tab-btn" onclick="switchTab('quiz')">Ôn tập & Dò từ</button>
+    </div>
+
+    <!-- FLASHCARD SECTION -->
+    <div id="flashcard-section" class="section active">
+        <div class="card-container" onclick="flipCard(event)">
+            <div class="card" id="card">
+                <div class="card-front">
+                    <div class="word" id="fc-word">Prepare</div>
+                    <div class="pos" id="fc-pos">(v)</div>
+                    <div class="ipa" id="fc-ipa">/prɪˈpeə(r)/</div>
+                    <div class="audio-btns" onclick="event.stopPropagation()">
+                        <button class="audio-btn" onclick="speak('UK')">🔊 Anh - Anh (UK)</button>
+                        <button class="audio-btn" onclick="speak('US')">🔊 Anh - Mỹ (US)</button>
+                    </div>
+                    <div class="hint">(Chạm vào thẻ để lật mặt sau)</div>
+                </div>
+                <div class="card-back">
+                    <div class="meaning" id="fc-meaning">chuẩn bị</div>
+                    <div id="fc-examples"></div>
+                    <img id="fc-img" class="card-img" src="" alt="Vocabulary Image">
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-again" onclick="handleAgain()">Again (Quay lại)</button>
+            <button class="btn btn-ok" onclick="handleOk()">OK (Thuộc & Chuyển)</button>
+        </div>
+    </div>
+
+    <!-- QUIZ SECTION -->
+    <div id="quiz-section" class="section">
+        <div class="quiz-container">
+            <div>
+                <label style="font-weight: 600;">Chế độ dò: </label>
+                <select class="quiz-mode-select" id="quiz-mode" onchange="nextQuizQuestion()">
+                    <option value="en-vi">Cho Tiếng Anh ➔ Đoán Tiếng Việt</option>
+                    <option value="vi-en">Cho Tiếng Việt ➔ Đoán Tiếng Anh</option>
+                </select>
+            </div>
+            <div class="quiz-question" id="quiz-q">...</div>
+            <input type="text" id="quiz-ans" class="quiz-input" placeholder="Nhập câu trả lời..." onkeypress="handleQuizKey(event)">
+            <br>
+            <button class="btn btn-ok" onclick="checkQuizAnswer()">Kiểm tra</button>
+            <div class="quiz-feedback" id="quiz-fb"></div>
+        </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-wrapper">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="status-text" id="status-text">Đã thuộc: 0 / 0 từ (Chưa thuộc: 0)</div>
+    </div>
+
+    <script>
+        // Web Audio API Sound Generator
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'flip') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(150, now + 0.1);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else if (type === 'ok' || type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'again') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.setValueAtTime(196, now + 0.08);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.setValueAtTime(110, now + 0.12);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.04);
+                    osc.start(now);
+                    osc.stop(now + 0.04);
+                }
+            } catch (e) {
+                console.log("Audio error:", e);
+            }
+        }
+
+        const vocabList = [
+            { word: "Prepare", pos: "v", ipa: "/prɪˈpeə(r)/", meaning: "chuẩn bị", examples: ["My mom prepares dinner for our family every evening."], img: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400" },
+            { word: "Housework = Household chores", pos: "n", ipa: "/ˈhaʊswɜːk/ = /ˈhaʊshəʊld tʃɔːz/", meaning: "công việc nhà", examples: ["Sharing household chores helps family members connect better."], img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400" },
+            { word: "DO housework = do household chores = do the chores", pos: "vp", ipa: "/duː ˈhaʊswɜːk/", meaning: "làm việc nhà", examples: ["I usually do the chores right after finishing my homework."], img: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=400" },
+            { word: "Divide", pos: "v", ipa: "/dɪˈvaɪd/", meaning: "phân chia", examples: ["Parents should divide household tasks among all children."], img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400" },
+            { word: "Homemaker", pos: "n", ipa: "/ˈhəʊmmeɪkə(r)/", meaning: "nội trợ", examples: ["As a homemaker, she manages the budget and cares for the home."], img: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=400" },
+            { word: "Breadwinner", pos: "n", ipa: "/ˈbredwɪnə(r)/", meaning: "trụ cột gia đình", examples: ["My father working as a doctor is the main breadwinner in my family."], img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400" },
+            { word: "Equally", pos: "adv", ipa: "/ˈiːkwəli/", meaning: "một cách công bằng", examples: ["Responsibility for raising children should be shared equally."], img: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=400" },
+            { word: "Laundry", pos: "n", ipa: "/ˈlɔːndri/", meaning: "việc giặt giũ", examples: ["I need to sort the laundry before putting it into the washing machine."], img: "https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=400" },
+            { word: "DO the laundry", pos: "vp", ipa: "/duː ðə ˈlɔːndri/", meaning: "giặt đồ", examples: ["My sister does the laundry twice a week."], img: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=400" },
+            { word: "Washing-up", pos: "n", ipa: "/ˌwɒʃɪŋ ˈʌp/", meaning: "việc rửa chén", examples: ["Who is responsible for doing the washing-up tonight?"], img: "https://images.unsplash.com/photo-1585837575652-267c041d77d4?w=400" },
+            { word: "DO the washing-up", pos: "vp", ipa: "/duː ðə ˌwɒʃɪŋ ˈʌp/", meaning: "rửa chén bát", examples: ["I usually do the washing-up right after we finish eating."], img: "https://images.unsplash.com/photo-1585837575652-267c041d77d4?w=400" },
+            { word: "Rubbish", pos: "n", ipa: "/ˈrʌbɪʃ/", meaning: "rác", examples: ["Don't leave your rubbish on the living room floor."], img: "https://images.unsplash.com/photo-1530587191325-3db32d826c18?w=400" },
+            { word: "Put out", pos: "phr.v", ipa: "/pʊt aʊt/", meaning: "đổ, vứt (rác)", examples: ["Please put out the trash bags before the truck arrives."], img: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=400" },
+            { word: "PUT OUT the rubbish", pos: "vp", ipa: "/pʊt aʊt ðə ˈrʌbɪʃ/", meaning: "vứt rác", examples: ["My little brother takes turns putting out the rubbish every evening."], img: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=400" },
+            { word: "Busy", pos: "adj", ipa: "/ˈbɪzi/", meaning: "bận rộn", examples: ["Although my parents are busy with work, they always make time for us."], img: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400" },
+            { word: "Heavy lifting", pos: "n", ipa: "/ˌhevi ˈlɪftɪŋ/", meaning: "việc nặng nhọc", examples: ["Moving heavy furniture is one example of heavy lifting."], img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400" },
+            { word: "DO the heavy lifting", pos: "vp", ipa: "/duː ðə ˌhevi ˈlɪftɪŋ/", meaning: "làm những công việc nặng nhọc", examples: ["In my house, my brother and father do the heavy lifting."], img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400" },
+            { word: "Groceries", pos: "n", ipa: "/ˈɡrəʊsəriz/", meaning: "đồ tạp hóa, nhu yếu phẩm, hàng tiêu dùng", examples: ["We buy weekly groceries every Sunday morning."], img: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400" },
+            { word: "Grocery store", pos: "n", ipa: "/ˈɡrəʊsəri stɔː(r)/", meaning: "cửa hàng tạp hóa", examples: ["She went to the local grocery store to buy fresh vegetables."], img: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=400" },
+            { word: "Responsibility", pos: "n", ipa: "/rɪˌspɒnsəˈbɪləti/", meaning: "trách nhiệm", examples: ["Taking care of pets is my responsibility."], img: "https://images.unsplash.com/photo-1450133064473-71024230f91b?w=400" },
+            { word: "TAKE responsibility (FOR sth)", pos: "vp", ipa: "/teɪk rɪˌspɒnsəˈbɪləti fɔː(r)/", meaning: "chịu trách nhiệm (cho việc gì đó)", examples: ["Each child should take responsibility for keeping their room clean."], img: "https://images.unsplash.com/photo-1450133064473-71024230f91b?w=400" },
+            { word: "Wife", pos: "n", ipa: "/waɪf/", meaning: "người vợ", examples: ["He loves helping his wife with the kitchen work."], img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400" },
+            { word: "Husband", pos: "n", ipa: "/ˈhʌzbənd/", meaning: "người chồng", examples: ["Her husband always helps clean the house on weekends."], img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400" },
+            { word: "Gratitude", pos: "n", ipa: "/ˈɡrætɪtjuːd/", meaning: "lòng biết ơn", examples: ["Expressing gratitude to parents makes family life happier."], img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400" },
+            { word: "Appreciate", pos: "v", ipa: "/əˈpriːʃieɪt/", meaning: "trân trọng / đánh giá cao", examples: ["- Trân trọng: I really appreciate my parents' sacrifices.", "- Đánh giá cao: Teachers appreciate students who help around their home."], img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400" },
+            { word: "Strengthen", pos: "v", ipa: "/ˈstreŋθn/", meaning: "tăng cường, củng cố", examples: ["Doing household chores together strengthens family relationships."], img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400" },
+            { word: "Bond", pos: "n", ipa: "/bɒnd/", meaning: "mối quan hệ bền chặt", examples: ["Cooking together creates a strong bond between family members."], img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400" },
+            { word: "Family bond", pos: "n", ipa: "/ˈfæməli bɒnd/", meaning: "mối quan hệ gắn kết trong gia đình", examples: ["Weekend meals together improve the family bond."], img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400" },
+            { word: "Moment", pos: "n", ipa: "/ˈməʊmənt/", meaning: "khoảnh khắc", examples: ["We cherish special family moments during dinner time."], img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400" },
+            { word: "Benefit = Advantage", pos: "n", ipa: "/ˈbenɪfɪt / ədˈvɑːntɪdʒ/", meaning: "lợi ích", examples: ["Sharing chores brings many benefits to teenage development."], img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400" },
+            { word: "Character", pos: "n", ipa: "/ˈkærəktə(r)/", meaning: "tính cách", examples: ["Doing daily chores builds good character and independence."], img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" },
+            { word: "Encourage", pos: "v", ipa: "/ɪnˈkʌrɪdʒ/", meaning: "củng cố, khuyến khích", examples: ["Parents should encourage children to share house tasks."], img: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=400" },
+            { word: "Routine", pos: "n", ipa: "/ruːˈtiːn/", meaning: "thói quen, công việc hằng ngày", examples: ["Making the bed in the morning is part of my daily routine."], img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=400" },
+            { word: "Spotlessly", pos: "adv", ipa: "/ˈspɒtləsli/", meaning: "sạch bóng, tinh tươm, không bẩn", examples: ["She cleaned the kitchen spotlessly before guest arrived."], img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400" },
+            { word: "Pass", pos: "v", ipa: "/pɑːs/", meaning: "truyền, chuyển qua, đưa qua", examples: ["- Đưa qua: Please pass me the salt.", "- Truyền qua: Parents pass family traditions to their children."], img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400" },
+            { word: "Value", pos: "n", ipa: "/ˈvæljuː/", meaning: "giá trị", examples: ["Children learn valuable life skills by doing household chores."], img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400" },
+            { word: "Valueless = Worthless", pos: "adj", ipa: "/ˈvæljuːləs/ = /ˈwɜːθləs/", meaning: "Vô giá trị, không có giá trị và tầm quan trọng", examples: ["Without honest effort, empty promises are valueless."], img: "https://images.unsplash.com/photo-1530587191325-3db32d826c18?w=400" },
+            { word: "Invaluable", pos: "adj", ipa: "/ɪnˈvæljuəbl/", meaning: "vô giá (cực kỳ hữu ích)", examples: ["Learning life skills at home provides invaluable experience for the future."], img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400" },
+            { word: "Truthful", pos: "adj", ipa: "/ˈtruːθfl/", meaning: "chân thật", examples: ["Always give a truthful explanation when you make a mistake."], img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" },
+            { word: "Honest", pos: "adj", ipa: "/ˈɒnɪst/", meaning: "thành thật, thật thà", examples: ["Being honest with family members builds long-lasting trust."], img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" },
+            { word: "Respect", pos: "v/n", ipa: "/rɪˈspekt/", meaning: "tôn trọng / sự tôn trọng, kính trọng", examples: ["- Động từ: We must respect our elders.", "- Danh từ: Children should show respect to their parents."], img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400" },
+            { word: "Manner", pos: "n", ipa: "/ˈmænə(r)/", meaning: "phong thái, cách cư xử", examples: ["He spoke in a polite and respectful manner."], img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" },
+            { word: "Table manners", pos: "n", ipa: "/ˈteɪbl mænəz/", meaning: "cách cư xử trên bàn ăn", examples: ["Good table manners include not talking with your mouth full."], img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400" },
+            { word: "Follow", pos: "v", ipa: "/ˈfɒləʊ/", meaning: "tuân theo, làm theo", examples: ["Everyone in the family should follow the house rules."], img: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=400" },
+            { word: "DO the cooking", pos: "vp", ipa: "/duː ðə ˈkʊkɪŋ/", meaning: "nấu ăn", examples: ["My father loves to do the cooking on weekends."], img: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400" },
+            { word: "Earn money = make money", pos: "vp", ipa: "/ɜːn ˈmʌni/", meaning: "kiếm tiền", examples: ["Parents work hard every day to earn money for the family."], img: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=400" }
+        ];
+
+        let currentIndex = 0;
+        let learnedIndices = new Set();
+        let quizCurrentItem = null;
+
+        function loadCard(index) {
+            const item = vocabList[index];
+            document.getElementById("fc-word").innerText = item.word;
+            document.getElementById("fc-pos").innerText = item.pos ? `(${item.pos})` : "";
+            document.getElementById("fc-ipa").innerText = item.ipa;
+            document.getElementById("fc-meaning").innerText = item.meaning;
+            document.getElementById("fc-img").src = item.img;
+
+            const exDiv = document.getElementById("fc-examples");
+            exDiv.innerHTML = "";
+            item.examples.forEach(ex => {
+                const p = document.createElement("div");
+                p.className = "example";
+                p.innerText = ex;
+                exDiv.appendChild(p);
+            });
+
+            document.getElementById("card").classList.remove("flipped");
+            updateProgress();
+        }
+
+        function flipCard(e) {
+            playSound('flip');
+            document.getElementById("card").classList.toggle("flipped");
+        }
+
+        function handleOk() {
+            playSound('ok');
+            learnedIndices.add(currentIndex);
+            if (currentIndex < vocabList.length - 1) {
+                currentIndex++;
+            } else {
+                alert("Chúc mừng! Bạn đã hoàn thành toàn bộ thẻ!");
+            }
+            loadCard(currentIndex);
+        }
+
+        function handleAgain() {
+            playSound('again');
+            if (currentIndex > 0) {
+                currentIndex--;
+                loadCard(currentIndex);
+            } else {
+                alert("Đây là từ vựng đầu tiên!");
+            }
+        }
+
+        function updateProgress() {
+            const total = vocabList.length;
+            const learned = learnedIndices.size;
+            const unlearned = total - learned;
+            const percent = (learned / total) * 100;
+            
+            document.getElementById("progress-bar").style.width = percent + "%";
+            document.getElementById("status-text").innerText = `Đã thuộc: ${learned} / ${total} từ (Chưa thuộc: ${unlearned})`;
+        }
+
+        function speak(lang) {
+            playSound('click');
+            const rawWord = vocabList[currentIndex].word.split('/')[0];
+            const cleanWord = rawWord.replace(/=/g, ',').trim();
+            const utterance = new SpeechSynthesisUtterance(cleanWord);
+            utterance.lang = lang === 'UK' ? 'en-GB' : 'en-US';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function switchTab(tab) {
+            playSound('click');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+
+            if (tab === 'flashcard') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('flashcard-section').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('quiz-section').classList.add('active');
+                nextQuizQuestion();
+            }
+        }
+
+        function nextQuizQuestion() {
+            const mode = document.getElementById("quiz-mode").value;
+            const randomIndex = Math.floor(Math.random() * vocabList.length);
+            quizCurrentItem = vocabList[randomIndex];
+
+            const qElem = document.getElementById("quiz-q");
+            document.getElementById("quiz-ans").value = "";
+            document.getElementById("quiz-fb").innerHTML = "";
+
+            if (mode === "en-vi") {
+                qElem.innerText = quizCurrentItem.word;
+            } else {
+                qElem.innerText = quizCurrentItem.meaning;
+            }
+        }
+
+        function checkQuizAnswer() {
+            const mode = document.getElementById("quiz-mode").value;
+            const userAns = document.getElementById("quiz-ans").value.trim().toLowerCase();
+            const fb = document.getElementById("quiz-fb");
+
+            if (!userAns) return;
+
+            let isCorrect = false;
+
+            if (mode === "en-vi") {
+                const target = quizCurrentItem.meaning.toLowerCase();
+                isCorrect = target.includes(userAns) || userAns.includes(target);
+            } else {
+                const target = quizCurrentItem.word.toLowerCase();
+                const validAnswers = target.split(/[/=]/).map(s => s.trim());
+                isCorrect = validAnswers.some(ans => ans.includes(userAns) || userAns.includes(ans));
+            }
+
+            if (isCorrect) {
+                playSound('correct');
+                fb.innerHTML = "<span style='color: #2ecc71;'>✨ Chính xác! Rất giỏi!</span>";
+                setTimeout(nextQuizQuestion, 1500);
+            } else {
+                playSound('wrong');
+                const correctAnswer = mode === "en-vi" ? quizCurrentItem.meaning : quizCurrentItem.word;
+                fb.innerHTML = `
+                    <div style="color: #e74c3c;">❌ Chưa chính xác!</div>
+                    <div class="correct-answer-box">
+                        💡 Đáp án đúng là: <strong>${correctAnswer}</strong>
+                    </div>
+                `;
+            }
+        }
+
+        function handleQuizKey(e) {
+            if (e.key === 'Enter') {
+                checkQuizAnswer();
+            }
+        }
+
+        loadCard(currentIndex);
+    </script>
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_updated)
+
+print("Đã cập nhật file index.html thành công!")
